@@ -1,5 +1,6 @@
 [*]
 @isomorphic/**
 @utils/**
+cacheProxy/**
 node_modules/colors/safe
 node_modules/debug

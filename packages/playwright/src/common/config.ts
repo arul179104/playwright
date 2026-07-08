@@ -109,6 +109,7 @@ export class FullConfigInternal {
       version: packageJSON.version,
       workers: resolveWorkers(takeFirst((configCLIOverrides.debug || configCLIOverrides.pause) ? 1 : undefined, configCLIOverrides.workers, userConfig.workers, '50%')),
       webServer: null,
+      httpCache: resolveHttpCache(userConfig.httpCache, configDir),
     };
     for (const key in userConfig) {
       if (key.startsWith('@'))
@@ -216,6 +217,13 @@ function resolveReporters(reporters: Config['reporter'], rootDir: string): Repor
       return [id, arg];
     return [require.resolve(id, { paths: [rootDir] }), arg];
   });
+}
+
+function resolveHttpCache(httpCache: Config['httpCache'], configDir: string): FullConfig['httpCache'] {
+  if (!httpCache)
+    return undefined;
+  const resolve = <T extends { dir: string }>(entry: T): T => ({ ...entry, dir: path.resolve(configDir, entry.dir) });
+  return Array.isArray(httpCache) ? httpCache.map(resolve) : resolve(httpCache);
 }
 
 function resolveWorkers(workers: string | number): number {
