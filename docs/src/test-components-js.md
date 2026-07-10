@@ -7,6 +7,10 @@ import LiteYouTube from '@site/src/components/LiteYouTube';
 
 ## Introduction
 
+:::warning[Deprecated]
+The `@playwright/experimental-ct-react` and `@playwright/experimental-ct-vue` packages are deprecated. We recommend testing components with regular Playwright tests against a small story gallery in your app. Run `npx playwright init-skills` to install the `playwright-component-testing` skill that sets this up for you, or ask your coding agent to use it.
+:::
+
 Playwright Test can now test your components.
 
 <LiteYouTube

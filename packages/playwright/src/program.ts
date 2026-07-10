@@ -18,6 +18,9 @@
 
 import 'playwright-core/lib/bootstrap';
 
+import fs from 'fs';
+import path from 'path';
+
 import { libCli, tools } from 'playwright-core/lib/coreBundle';
 import { program } from 'commander';
 import { setBoxedStackPrefixes } from '@utils/stackTrace';
@@ -27,7 +30,7 @@ import { runTests, clearCache, runTestServerAction } from './cli/testActions';
 import { showReport, mergeReports } from './cli/reportActions';
 import { TestServerBackend, testServerBackendTools } from './mcp/test/testBackend';
 import { ClaudeGenerator, CodexGenerator, OpencodeGenerator, VSCodeGenerator, CopilotGenerator } from './agents/generateAgents';
-import { packageRoot, packageJSON } from './package';
+import { libPath, packageRoot, packageJSON } from './package';
 
 export { program };
 
@@ -187,7 +190,7 @@ function addInitAgentsCommand(program: Command) {
 
 function addInitSkillsCommand(program: Command) {
   const command = program.command('init-skills');
-  command.description('Initialize the workspace and install Playwright CLI skills');
+  command.description('Initialize the workspace and install Playwright skills');
   const option = command.createOption('--loop <loop>', 'Agentic loop provider');
   option.choices(['claude', 'generic']);
   option.default('generic');
@@ -195,7 +198,11 @@ function addInitSkillsCommand(program: Command) {
   command.action(async opts => {
     // Claude Code only reads skills from `.claude/skills`, every other agent reads
     // them from the universal `.agents/skills` folder.
-    await tools.initWorkspace(opts.loop === 'claude' ? 'claude' : 'agents');
+    const target = opts.loop === 'claude' ? 'claude' : 'agents';
+    await tools.initWorkspace(target);
+    const skillDestDir = path.join(process.cwd(), `.${target}`, 'skills', 'playwright-component-testing');
+    await fs.promises.cp(libPath('skills', 'component-testing'), skillDestDir, { recursive: true });
+    console.log(`✅ Skills installed to \`${path.relative(process.cwd(), skillDestDir)}\`.`);
   });
 }
 
