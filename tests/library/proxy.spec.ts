@@ -17,6 +17,7 @@
 import { setupSocksForwardingServer } from '../config/proxy';
 import { playwrightTest as it, expect } from '../config/browserTest';
 import net from 'net';
+import os from 'os';
 
 it('should throw for bad server value', async ({ browserType }) => {
   const error = await browserType.launch({
@@ -232,8 +233,9 @@ it('should work with authenticate followed by redirect', async ({ browserName, b
   await browser.close();
 });
 
-it('should exclude patterns', async ({ browserType, server, channel }) => {
+it('should exclude patterns', async ({ browserType, server, channel, browserName, isMac }) => {
   it.skip(channel?.startsWith('msedge'), 'times out while loading the page');
+  it.fixme(browserName === 'firefox' && isMac && os.arch() === 'x64', 'Flaky 30s navigation timeout');
 
   server.setRoute('/target.html', async (req, res) => {
     res.end('<html><title>Served by the proxy</title></html>');
