@@ -1302,6 +1302,11 @@ export interface BrowserContextChannel extends BrowserContextEventTarget, Channe
   clockRunFor(params: BrowserContextClockRunForParams, signal: AbortSignal | undefined): Promise<BrowserContextClockRunForResult>;
   clockSetFixedTime(params: BrowserContextClockSetFixedTimeParams, signal: AbortSignal | undefined): Promise<BrowserContextClockSetFixedTimeResult>;
   clockSetSystemTime(params: BrowserContextClockSetSystemTimeParams, signal: AbortSignal | undefined): Promise<BrowserContextClockSetSystemTimeResult>;
+  clipboardInstall(params: BrowserContextClipboardInstallParams, signal: AbortSignal | undefined): Promise<BrowserContextClipboardInstallResult>;
+  clipboardReadText(params: BrowserContextClipboardReadTextParams, signal: AbortSignal | undefined): Promise<BrowserContextClipboardReadTextResult>;
+  clipboardWriteText(params: BrowserContextClipboardWriteTextParams, signal: AbortSignal | undefined): Promise<BrowserContextClipboardWriteTextResult>;
+  clipboardRead(params: BrowserContextClipboardReadParams, signal: AbortSignal | undefined): Promise<BrowserContextClipboardReadResult>;
+  clipboardWrite(params: BrowserContextClipboardWriteParams, signal: AbortSignal | undefined): Promise<BrowserContextClipboardWriteResult>;
   credentialsInstall(params: BrowserContextCredentialsInstallParams, signal: AbortSignal | undefined): Promise<BrowserContextCredentialsInstallResult>;
   credentialsCreate(params: BrowserContextCredentialsCreateParams, signal: AbortSignal | undefined): Promise<BrowserContextCredentialsCreateResult>;
   credentialsGet(params: BrowserContextCredentialsGetParams, signal: AbortSignal | undefined): Promise<BrowserContextCredentialsGetResult>;
@@ -1714,6 +1719,39 @@ export type BrowserContextClockSetSystemTimeOptions = {
   timeString?: string,
 };
 export type BrowserContextClockSetSystemTimeResult = void;
+export type BrowserContextClipboardInstallParams = {};
+export type BrowserContextClipboardInstallOptions = {};
+export type BrowserContextClipboardInstallResult = void;
+export type BrowserContextClipboardReadTextParams = {};
+export type BrowserContextClipboardReadTextOptions = {};
+export type BrowserContextClipboardReadTextResult = {
+  text: string,
+};
+export type BrowserContextClipboardWriteTextParams = {
+  text: string,
+};
+export type BrowserContextClipboardWriteTextOptions = {
+
+};
+export type BrowserContextClipboardWriteTextResult = void;
+export type BrowserContextClipboardReadParams = {};
+export type BrowserContextClipboardReadOptions = {};
+export type BrowserContextClipboardReadResult = {
+  items: {
+    mimeType: string,
+    buffer: Binary,
+  }[],
+};
+export type BrowserContextClipboardWriteParams = {
+  items: {
+    mimeType: string,
+    buffer: Binary,
+  }[],
+};
+export type BrowserContextClipboardWriteOptions = {
+
+};
+export type BrowserContextClipboardWriteResult = void;
 export type BrowserContextCredentialsInstallParams = {};
 export type BrowserContextCredentialsInstallOptions = {};
 export type BrowserContextCredentialsInstallResult = void;
