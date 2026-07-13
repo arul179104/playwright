@@ -29,6 +29,26 @@ for (const dir of fs.readdirSync(__dirname)) {
   });
 }
 
+test('gallery example projects are in sync with skill templates', () => {
+  const templatesDir = path.join(__dirname, '..', '..', 'packages', 'skills', 'component-testing', 'templates');
+  const copies = [
+    ['common/fixtures.ts', 'gallery-react-vite/playwright/fixtures.ts'],
+    ['common/fixtures.ts', 'gallery-vue-vite/playwright/fixtures.ts'],
+    ['react/index.html', 'gallery-react-vite/playwright/gallery/index.html'],
+    ['react/main.tsx', 'gallery-react-vite/playwright/gallery/main.tsx'],
+    ['react/Button.story.tsx', 'gallery-react-vite/src/components/Button.story.tsx'],
+    ['react/button.spec.ts', 'gallery-react-vite/tests/components/button.spec.ts'],
+    ['vue/index.html', 'gallery-vue-vite/playwright/gallery/index.html'],
+    ['vue/main.ts', 'gallery-vue-vite/playwright/gallery/main.ts'],
+    ['vue/Button.story.ts', 'gallery-vue-vite/src/components/Button.story.ts'],
+    ['vue/button.spec.ts', 'gallery-vue-vite/tests/components/button.spec.ts'],
+  ];
+  for (const [template, copy] of copies) {
+    expect(fs.readFileSync(path.join(__dirname, copy), 'utf-8'), `${copy} must match template ${template}`)
+        .toBe(fs.readFileSync(path.join(templatesDir, template), 'utf-8'));
+  }
+});
+
 test.afterEach(async () => {
   // Make sure to kill server even if timeout occurs
   onExit();
