@@ -15,6 +15,14 @@ arguments — for example, args supplied after the `--` separator
 these; consumers are responsible for slicing and interpreting them with
 any argument-parsing library.
 
+## property: FullConfig.httpCache
+* since: v1.62
+- type: ?<[Object]|[Array]<[Object]>>
+  - `dir` <[string]>
+  - `match` ?<[string]|[RegExp]>
+
+See [`property: TestConfig.httpCache`].
+
 ## property: FullConfig.configFile
 * since: v1.20
 - type: ?<[string]>

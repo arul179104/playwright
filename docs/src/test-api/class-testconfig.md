@@ -68,6 +68,43 @@ The structure of the git commit metadata is subject to change.
 :::
 
 
+## property: TestConfig.httpCache
+* since: v1.62
+- type: ?<[Object]|[Array]<[Object]>>
+  - `dir` <[string]> Directory to store and replay the cache. Resolved relative to the configuration file.
+  - `match` ?<[string]|[RegExp]> Glob pattern or regular expression matched against the request URL to decide which requests are cached. When omitted, all requests are cached.
+
+Records responses to disk and replays them on subsequent runs. When set, Playwright
+starts a caching proxy for the run and routes all browser traffic through it: on the
+first run matching responses are recorded to `dir`, and on subsequent runs those requests
+are served from disk without hitting the network. All workers share the single proxy, so
+a resource fetched by one worker is a cache hit for the others.
+
+Pass an array of caches to route different requests to different directories. Each request
+is handled by the first cache whose `match` matches its URL, so list more specific caches
+first; requests that match no cache are passed through without caching.
+
+**Usage**
+
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  httpCache: { dir: './.network-cache', match: '**/assets/**' },
+});
+```
+
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  httpCache: [
+    { dir: './.cache/api', match: '**/api/**' },
+    { dir: './.cache/assets', match: '**/assets/**' },
+  ],
+});
+```
+
 ## property: TestConfig.expect
 * since: v1.10
 - type: ?<[Object]>

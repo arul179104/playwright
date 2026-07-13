@@ -1415,6 +1415,64 @@ interface TestConfig<TestArgs = {}, WorkerArgs = {}> {
   grepInvert?: RegExp|Array<RegExp>;
 
   /**
+   * Records responses to disk and replays them on subsequent runs. When set, Playwright starts a caching proxy for the
+   * run and routes all browser traffic through it: on the first run matching responses are recorded to `dir`, and on
+   * subsequent runs those requests are served from disk without hitting the network. All workers share the single
+   * proxy, so a resource fetched by one worker is a cache hit for the others.
+   *
+   * Pass an array of caches to route different requests to different directories. Each request is handled by the first
+   * cache whose `match` matches its URL, so list more specific caches first; requests that match no cache are passed
+   * through without caching.
+   *
+   * **Usage**
+   *
+   * ```js
+   * // playwright.config.ts
+   * import { defineConfig } from '@playwright/test';
+   *
+   * export default defineConfig({
+   *   httpCache: { dir: './.network-cache', match: '**\/assets/**' },
+   * });
+   * ```
+   *
+   * ```js
+   * // playwright.config.ts
+   * import { defineConfig } from '@playwright/test';
+   *
+   * export default defineConfig({
+   *   httpCache: [
+   *     { dir: './.cache/api', match: '**\/api/**' },
+   *     { dir: './.cache/assets', match: '**\/assets/**' },
+   *   ],
+   * });
+   * ```
+   *
+   */
+  httpCache?: {
+    /**
+     * Directory to store and replay the cache. Resolved relative to the configuration file.
+     */
+    dir: string;
+
+    /**
+     * Glob pattern or regular expression matched against the request URL to decide which requests are cached. When
+     * omitted, all requests are cached.
+     */
+    match?: string|RegExp;
+  }|Array<{
+    /**
+     * Directory to store and replay the cache. Resolved relative to the configuration file.
+     */
+    dir: string;
+
+    /**
+     * Glob pattern or regular expression matched against the request URL to decide which requests are cached. When
+     * omitted, all requests are cached.
+     */
+    match?: string|RegExp;
+  }>;
+
+  /**
    * Whether to skip snapshot expectations, such as `expect(value).toMatchSnapshot()` and `await
    * expect(page).toHaveScreenshot()`.
    *
@@ -2095,6 +2153,19 @@ export interface FullConfig<TestArgs = {}, WorkerArgs = {}> {
    * See [testConfig.grepInvert](https://playwright.dev/docs/api/class-testconfig#test-config-grep-invert).
    */
   grepInvert: null|RegExp|Array<RegExp>;
+
+  /**
+   * See [testConfig.httpCache](https://playwright.dev/docs/api/class-testconfig#test-config-http-cache).
+   */
+  httpCache?: {
+    dir: string;
+
+    match?: string|RegExp;
+  }|Array<{
+    dir: string;
+
+    match?: string|RegExp;
+  }>;
 
   /**
    * See [testConfig.maxFailures](https://playwright.dev/docs/api/class-testconfig#test-config-max-failures).
